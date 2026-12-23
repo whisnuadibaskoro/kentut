@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Kentut</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    img {
+      max-width: 90vw;
+      max-height: 90vh;
+      cursor: pointer;
+    }
+
+    img.pop {
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <img id="gambar" src="image/gambar.jpg" alt="Gambar">
+  <audio id="suara" src="audio/kentut.mp3"></audio>
+
+  <script>
+    const gambar = document.getElementById('gambar');
+    const suara = document.getElementById('suara');
+
+    gambar.addEventListener('click', () => {
+      suara.currentTime = 0;
+      suara.play();
+
+      gambar.classList.remove('pop');
+      void gambar.offsetWidth;
+      gambar.classList.add('pop');
+    });
+  </script>
+</body>
+</html>
