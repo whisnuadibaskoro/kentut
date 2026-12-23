@@ -3,20 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Game Kentut</title>
+  <title>yg buat eenuuu</title>
   <style>
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      color: #000000;
     }
 
     img {
       max-width: 90vw;
-      max-height: 90vh;
+      max-height: 70vh;
       cursor: pointer;
+    }
+
+    body.mode-gambar img {
+      max-height: 90vh;
     }
 
     img.pop {
@@ -28,23 +37,146 @@
       50% { transform: scale(1.15); }
       100% { transform: scale(1); }
     }
+
+    .kontrol {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pilihan-suara {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 90vw;
+    }
+
+    .btn-suara {
+      padding: 8px 14px;
+      border: 2px solid #000000;
+      background-color: #ffffff;
+      color: #000000;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-suara:hover,
+    .btn-suara.aktif {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .btn-suara:active {
+      transform: scale(0.95);
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .btn-pilih {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border: 2px solid #000000;
+      background-color: #ffffff;
+      color: #000000;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-pilih:hover {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .btn-pilih:active {
+      transform: scale(0.96);
+    }
+
+    .btn-pilih svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
   </style>
 </head>
 <body>
   <img id="gambar" src="image/gambar.jpg" alt="Gambar">
-  <audio id="suara" src="audio/kentut.mp3"></audio>
+
+  <div id="kontrol" class="kontrol">
+    <div class="pilihan-suara" role="group" aria-label="Pilihan suara kentut">
+      <button type="button" class="btn-suara aktif" data-audio="audio/kentut1.mp3">Kentut 1 kali</button>
+      <button type="button" class="btn-suara" data-audio="audio/kentut2.mp3">Kentut remix</button>
+    </div>
+
+    <input type="file" id="pilihFoto" class="file-input" accept="image/*">
+    <label for="pilihFoto" class="btn-pilih">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+      <span>masukin fotonya bego</span>
+    </label>
+  </div>
+
+  <audio id="suara" src="audio/kentut1.mp3"></audio>
 
   <script>
     const gambar = document.getElementById('gambar');
+    const kontrol = document.getElementById('kontrol');
+    const pilihFoto = document.getElementById('pilihFoto');
     const suara = document.getElementById('suara');
+    const tombolSuara = document.querySelectorAll('.btn-suara');
+    let fotoUrl = null;
 
-    gambar.addEventListener('click', () => {
+    function mainkanSuara() {
       suara.currentTime = 0;
       suara.play();
+    }
+
+    tombolSuara.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tombolSuara.forEach((b) => b.classList.remove('aktif'));
+        btn.classList.add('aktif');
+        suara.src = btn.dataset.audio;
+        mainkanSuara();
+      });
+    });
+
+    gambar.addEventListener('click', () => {
+      mainkanSuara();
 
       gambar.classList.remove('pop');
       void gambar.offsetWidth;
       gambar.classList.add('pop');
+    });
+
+    pilihFoto.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (fotoUrl) URL.revokeObjectURL(fotoUrl);
+      fotoUrl = URL.createObjectURL(file);
+      gambar.src = fotoUrl;
+
+      kontrol.style.display = 'none';
+      document.body.classList.add('mode-gambar');
     });
   </script>
 </body>
